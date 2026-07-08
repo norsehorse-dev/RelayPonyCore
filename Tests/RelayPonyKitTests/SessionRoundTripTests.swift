@@ -8,7 +8,7 @@
 
 import XCTest
 import AgePonyCore
-@testable import RelayPonyCore
+@testable import RelayPonyKit
 
 /// A FileSink that writes each file into a temp directory and remembers where, for assertions.
 private final class TempDirSink: FileSink {
@@ -78,7 +78,7 @@ final class SessionRoundTripTests: XCTestCase {
         let wire = try MemStream.write { out in
             try Session.send(
                 recipients: [recipient],
-                deviceName: "Kevins-Phone",
+                deviceName: "Alices-Phone",
                 senderRecipientHandle: handle,
                 files: files,
                 out: out
@@ -88,7 +88,7 @@ final class SessionRoundTripTests: XCTestCase {
         let sink = TempDirSink()
         let result = try Session.receive(identity: identity, input: MemStream.reader(wire), sink: sink)
 
-        XCTAssertEqual(result.senderName, "Kevins-Phone")
+        XCTAssertEqual(result.senderName, "Alices-Phone")
         XCTAssertEqual(result.senderHandle, handle)
         XCTAssertEqual(result.manifest.files.map { $0.name }, contents.map { $0.0 })
         for (name, data) in contents {

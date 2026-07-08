@@ -8,7 +8,7 @@
 //
 
 import XCTest
-@testable import RelayPonyCore
+@testable import RelayPonyKit
 
 final class TrustStoreTests: XCTestCase {
 

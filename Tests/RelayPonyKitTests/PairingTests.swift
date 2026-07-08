@@ -7,7 +7,7 @@
 //
 
 import XCTest
-@testable import RelayPonyCore
+@testable import RelayPonyKit
 
 final class PairingTests: XCTestCase {
 
@@ -18,15 +18,15 @@ final class PairingTests: XCTestCase {
             version: QrPayload.currentVersion,
             schemeId: 0x01,
             recipientHandle: "age1qqqexamplehandle0000",
-            deviceName: "Kevin's Phone | \u{00e9}\u{00f1} #2"
+            deviceName: "Alice's Phone | \u{00e9}\u{00f1} #2"
         )
-        let expected = "RP1|01|age1qqqexamplehandle0000|Kevin%27s+Phone+%7C+%C3%A9%C3%B1+%232"
+        let expected = "RP1|01|age1qqqexamplehandle0000|Alice%27s+Phone+%7C+%C3%A9%C3%B1+%232"
         XCTAssertEqual(try payload.encode(), expected)
     }
 
     func testEncode_plainNameWithSpace() throws {
-        let payload = QrPayload(version: 1, schemeId: 0x01, recipientHandle: "age1realhandle", deviceName: "Kevins Phone")
-        XCTAssertEqual(try payload.encode(), "RP1|01|age1realhandle|Kevins+Phone")
+        let payload = QrPayload(version: 1, schemeId: 0x01, recipientHandle: "age1realhandle", deviceName: "Alices Phone")
+        XCTAssertEqual(try payload.encode(), "RP1|01|age1realhandle|Alices+Phone")
     }
 
     func testRoundTrip_includingAwkwardName() throws {
@@ -34,15 +34,15 @@ final class PairingTests: XCTestCase {
             version: QrPayload.currentVersion,
             schemeId: 0x01,
             recipientHandle: "age1qqqexamplehandle0000",
-            deviceName: "Kevin's Phone | \u{00e9}\u{00f1} #2"
+            deviceName: "Alice's Phone | \u{00e9}\u{00f1} #2"
         )
         let decoded = try QrPayload.decode(try original.encode())
         XCTAssertEqual(decoded, original)
     }
 
     func testDecode_handlesPlusAndPercent() throws {
-        let decoded = try QrPayload.decode("RP1|01|age1xyz|Kevin%27s+Phone")
-        XCTAssertEqual(decoded.deviceName, "Kevin's Phone")
+        let decoded = try QrPayload.decode("RP1|01|age1xyz|Alice%27s+Phone")
+        XCTAssertEqual(decoded.deviceName, "Alice's Phone")
         XCTAssertEqual(decoded.recipientHandle, "age1xyz")
         XCTAssertEqual(decoded.schemeId, 0x01)
         XCTAssertEqual(decoded.version, 1)
@@ -79,7 +79,7 @@ final class PairingTests: XCTestCase {
 
     func testPinScanned_makesPeerOneTapSendable() throws {
         let store = InMemoryTrustStore()
-        let payload = QrPayload(version: 1, schemeId: 0x01, recipientHandle: "age1real", deviceName: "Kevin's Phone")
+        let payload = QrPayload(version: 1, schemeId: 0x01, recipientHandle: "age1real", deviceName: "Alice's Phone")
         try Pairing.pinScanned(payload, store: store)
 
         XCTAssertEqual(Pairing.classify(advertisedHandle: "age1real", store: store), .pinned)
@@ -92,7 +92,7 @@ final class PairingTests: XCTestCase {
     func testSpoofedName_withDifferentHandle_isNotTrusted() throws {
         let store = InMemoryTrustStore()
         try Pairing.pinScanned(
-            QrPayload(version: 1, schemeId: 0x01, recipientHandle: "age1real", deviceName: "Kevin's Phone"),
+            QrPayload(version: 1, schemeId: 0x01, recipientHandle: "age1real", deviceName: "Alice's Phone"),
             store: store
         )
         // Attacker reuses the display name but advertises its own, unpinned handle.

@@ -8,7 +8,7 @@
 
 import XCTest
 import AgePonyCore
-@testable import RelayPonyCore
+@testable import RelayPonyKit
 
 final class CryptoSmokeTests: XCTestCase {
 

@@ -8,7 +8,7 @@
 //
 
 import XCTest
-@testable import RelayPonyCore
+@testable import RelayPonyKit
 
 final class WireCodecTests: XCTestCase {
 
@@ -27,7 +27,7 @@ final class WireCodecTests: XCTestCase {
     }
 
     func testHello_roundTrips_withUnicode() throws {
-        let name = "Kevin's Phone \u{00e9}\u{00f1}"
+        let name = "Alice's Phone \u{00e9}\u{00f1}"
         let handle = "age1qwertyexample"
         let wire = try MemStream.write { out in
             try WireProtocol.writeHello(out, schemeId: 0x01, deviceName: name, recipientHandle: handle)

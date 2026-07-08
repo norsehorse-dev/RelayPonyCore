@@ -1,0 +1,6 @@
+RelayPonyCore
+Copyright 2026 NorseHorse
+
+This product is the open core of RelayPony (https://relaypony.app).
+It depends on AgePonyCore (https://github.com/norsehorse-dev/AgePonyiOS),
+also licensed under the Apache License 2.0.

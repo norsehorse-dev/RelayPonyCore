@@ -7,7 +7,7 @@
 //
 //  Wire form (one QR-friendly line):
 //    RP<version>|<schemeId 2-hex lowercase>|<recipientHandle>|<form-url-encoded deviceName>
-//    e.g. RP1|01|age1realhandle|Kevins+Phone
+//    e.g. RP1|01|age1realhandle|Alices+Phone
 //
 //  The name uses application/x-www-form-urlencoded exactly as Java's URLEncoder.encode(name,
 //  "UTF-8") produces it: space becomes "+", the set A-Za-z0-9.-*_ stays literal, everything else
